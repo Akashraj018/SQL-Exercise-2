@@ -1,0 +1,57 @@
+----select LastName from Employees
+    Select LastName from Employees;
+----Select the last name of all employees, without duplicates
+    select distinct LastName from employees;
+----Select all the data of employees whose last name is "Singh"
+    select * from employees where lastname = 'Singh';
+----Select all the data of employees whose last name is "Singh" or "Kumar".
+    select * from Employees where lastname = 'Kumar' or lastname = 'Singh';
+---- Select all the data of employees that work in department 14.
+     select * from Employees where Department = 14;
+----Select all the data of employees that work in department 37 or department 77.
+    Select * from employees where department = 37 or department = 77;
+----Select all the data of employees whose last name begins with an "s"
+    select * from employees where LastName like 's%';
+----Select the sum of all the departments' budgets
+    select Name, sum(Budget) from Departments group by Name;
+----Select the number of employees in each department (you only need to show the department code and the number of employees
+   SELECT Department, COUNT(*)
+  FROM Employees
+  GROUP BY Department;
+----Select all the data of employees, including each employee's department's data.
+select a.*, b.* from employees a join departments b on a.department = b.code;
+----Select the name and last name of employees working for departments with a budget greater than 60,000.
+select name, lastname
+from employees 
+where department in (
+select code from departments where Budget>60000);
+------ Select the name and last name of employees working for departments with second lowest budget.
+ select name, lastname
+from employees
+where department =(
+select temp.code 
+from (select * from departments order by budget limit 2) temp
+order by temp.budget desc limit 1
+);
+---- Reassign all employees from the Research department (code 77) to the IT department (code 14).
+update employees
+set department = 14
+where department = 77;
+----Delete from the table all employees in the IT department (code 14).
+delete from employees
+where department = 14;
+------ Delete from the table all employees who work in departments with a budget greater than or equal to 60,000.
+delete from employees
+where department in (
+select code 
+from departments
+where budget>=60000
+);
+
+
+
+
+    
+
+
+
