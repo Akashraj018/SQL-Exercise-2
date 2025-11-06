@@ -1,0 +1,30 @@
+CREATE TABLE Departments (
+  Code INTEGER PRIMARY KEY,
+  Name varchar(255) NOT NULL ,
+  Budget decimal NOT NULL 
+);
+
+CREATE TABLE Employees (
+  SSN INTEGER PRIMARY KEY,
+  Name varchar(255) NOT NULL ,
+  LastName varchar(255) NOT NULL ,
+  Department INTEGER NOT NULL , 
+  foreign key (department) references Departments(Code) 
+);
+INSERT INTO Departments(Code,Name,Budget) VALUES(14,'IT',65000);
+INSERT INTO Departments(Code,Name,Budget) VALUES(37,'Accounting',15000);
+INSERT INTO Departments(Code,Name,Budget) VALUES(59,'Human Resources',240000);
+INSERT INTO Departments(Code,Name,Budget) VALUES(77,'Research',55000);
+
+INSERT INTO Employees(SSN,Name,LastName,Department) VALUES('123234877','Arun','kumar',14);
+INSERT INTO Employees(SSN,Name,LastName,Department) VALUES('152934485','Anand','Rao',14);
+INSERT INTO Employees(SSN,Name,LastName,Department) VALUES('222364883','Shubham','lal',37);
+INSERT INTO Employees(SSN,Name,LastName,Department) VALUES('326587417','Akash','Raj',14);
+INSERT INTO Employees(SSN,Name,LastName,Department) VALUES('332154719','Om','Nath',14);
+INSERT INTO Employees(SSN,Name,LastName,Department) VALUES('332569843','Nitish','kumar',77);
+INSERT INTO Employees(SSN,Name,LastName,Department) VALUES('546523478','Monika','Singh',59);
+INSERT INTO Employees(SSN,Name,LastName,Department) VALUES('631231482','Ravi','Sharma',77);
+INSERT INTO Employees(SSN,Name,LastName,Department) VALUES('5678754325','Sachin','Singh',59);
+INSERT INTO Employees(SSN,Name,LastName,Department) VALUES('745685214','Alok','Kumar',59);
+INSERT INTO Employees(SSN,Name,LastName,Department) VALUES('845657245','Inderjeet','Singh',14);
+INSERT INTO Employees(SSN,Name,LastName,Department) VALUES('845657246','Kumar','Swamy',14);
